@@ -12,9 +12,16 @@ import type {
   HistogramOptions,
   MeanOptions,
   MedianOptions,
+  TileSpreadOptions,
   VarianceOptions,
 } from './compute/index.ts';
-import { histogram, mean, median, variance } from './compute/index.ts';
+import {
+  histogram,
+  mean,
+  median,
+  tileSpread,
+  variance,
+} from './compute/index.ts';
 import { correctColor } from './correctColor/index.ts';
 import type {
   DrawCircleOnImageOptions,
@@ -784,6 +791,16 @@ export class Image {
    */
   public variance(options?: VarianceOptions): number[] {
     return variance(this, options);
+  }
+
+  /**
+   * Compute the variance of each channel of every square tile of an image.
+   * Tiles are ordered from left to right, then from top to bottom.
+   * @param options - Tile spread options.
+   * @returns The variance of each channel of every tile.
+   */
+  public tileSpread(options: TileSpreadOptions): number[] {
+    return tileSpread(this, options);
   }
 
   // DRAW
